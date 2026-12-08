@@ -10,15 +10,15 @@ fun main() {
     println("Checking result : "+normalizeSaudiPhone("0588888888"))
     println("Checking result : "+normalizeSaudiPhone("588888888"))
     println("Checking result : "+normalizeSaudiPhone("999588888888"))
-    println("formating 18.5 should be in arabic : ${formatPrice(18.5, arabic = true)}")
-    println("formating 18.5 should be in english : ${formatPrice(18.5, arabic = false)}")
-    println("converting the order numbers from english to arabic result would be : ${orderNumber.toArabicDigits()}")
-    println("getting the ETA from 850 : ${getEtaDistance(850.0)}")
-    println("getting the ETA from 1200 : ${getEtaDistance(1200.0)}")
-    println("shift start 540 and check in 530 : ${attendanceLabel(540 , 530)}")
-    println("shift start 540 and check in 540 : ${attendanceLabel(540 , 540)}")
-    println("shift start 540 and check in 552 : ${attendanceLabel(540 , 552)}")
-    println("shift start 540 and check in null : ${attendanceLabel(540 , null)}")
+    println("Checking result : ${formatPrice(18.5, arabic = true)}")
+    println("Checking result : ${formatPrice(18.5, arabic = false)}")
+    println("Checking result : ${orderNumber.toArabicDigits()}")
+    println("Checking result : ${getEtaDistance(850.0)}")
+    println("Checking result : ${getEtaDistance(1200.0)}")
+    println("Checking result : ${attendanceLabel(540 , 530)}")
+    println("Checking result : ${attendanceLabel(540 , 540)}")
+    println("Checking result : ${attendanceLabel(540 , 552)}")
+    println("Checking result : ${attendanceLabel(540 , null)}")
 
 
 
@@ -36,13 +36,13 @@ fun normalizeSaudiPhone(raw: String?): String? {
 }
 fun formatPrice(amount: Double, arabic: Boolean): String {
     val price = "%.2f".format(Locale.US, amount)
-    return if(arabic) "${price.toArabicDigits()} ر.س " else "$price SAR"
+    return if(arabic) "${price.toArabicDigits()} ر.س" else "$price SAR"
 }
 fun String.toArabicDigits() = map { if (it in '0'..'9') '٠' + (it - '0') else it }.joinToString("")
 fun getEtaDistance(meters : Double): String? {
     return when {
-        meters <= 1000 -> "$meters m"
         meters < 0 -> null
+        meters <= 1000 -> "$meters m"
         else -> "%.1f km".format(Locale.US, meters / 1000)
     }
 }

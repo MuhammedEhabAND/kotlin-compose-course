@@ -1,9 +1,11 @@
 package org.example
 
+import java.util.Locale
+
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    var orderNumber = "Order 123"
+    val orderNumber = "Order 123"
     println("Checking result : "+ normalizeSaudiPhone("966588888888"))
     println("Checking result : "+normalizeSaudiPhone("0588888888"))
     println("Checking result : "+normalizeSaudiPhone("588888888"))
@@ -33,31 +35,20 @@ fun normalizeSaudiPhone(raw: String?): String? {
     return nationalMobile
 }
 fun formatPrice(amount: Double, arabic: Boolean): String {
-    val formattedPrice = String.format("%.2f", amount)
-    var result = ""
-    result = if(!arabic) {
-        "$formattedPrice SAR"
-    } else {
-        "$formattedPrice ر.س "
-    }
-    return result
+    val price = "%.2f".format(Locale.US, amount)
+    return if(arabic) "${price.toArabicDigits()} ر.س " else "$price SAR"
 }
-fun String.toArabicDigits(): String {
-    val arabicDigits = charArrayOf('٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩')
-    return this.map { char ->
-        if (char in '0'..'9') arabicDigits[char - '0'] else char
-    }.joinToString("")
-}
+fun String.toArabicDigits() = map { if (it in '0'..'9') '٠' + (it - '0') else it }.joinToString("")
 fun getEtaDistance(meters : Double): String? {
     return when {
         meters <= 1000 -> "$meters m"
         meters < 0 -> null
-        else -> "${meters/1000} km"
+        else -> "%.1f km".format(Locale.US, meters / 1000)
     }
 }
 fun attendanceLabel(shiftStartMinutes: Int, checkInMinutes: Int?): String {
     if (checkInMinutes == null) return "Absent"
-    var minutesLate = checkInMinutes - shiftStartMinutes
+    val minutesLate = checkInMinutes - shiftStartMinutes
 
     return when {
         minutesLate <= 0 -> "On time"

@@ -13,7 +13,7 @@ class Cart {
         }
     }
     fun remove(productId: String, size: Size) {
-        _lines.removeAll { m-> m.product.id == productId && m.size == size }
+        _lines.removeAll { it.product.id == productId && it.size == size }
     }
     val totalMinor: Long get() = _lines.sumOf { it.totalMinor }
 }

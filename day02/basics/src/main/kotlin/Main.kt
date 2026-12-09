@@ -34,17 +34,18 @@ fun main() {
     cart.remove("p2", Size.SMALL)
     println(cart.lines.size)                         // 1
 
-    // ---------- OrderStatus ----------
+    // ---------- OrderStatus (all 6) ----------
     val states = listOf(
         OrderStatus.Pending,
         OrderStatus.Accepted(10),
         OrderStatus.Preparing,
-        // add the rest of your states here
+        OrderStatus.OutForDelivery("Ahmed"),
+        OrderStatus.Delivered,
+        OrderStatus.Cancelled("Out of milk"),
     )
     for (s in states) {
         println("${s.label(isArabic = false)} | ${s.label(isArabic = true)} | canCancel = ${s.canCancel()}")
     }
-
     // ---------- Order ----------
     val order = Order("o1", cart.lines, OrderStatus.Pending, createdAtMillis = 0)
     println(order.totalMinor)                        // same as cart.totalMinor
@@ -56,7 +57,26 @@ fun main() {
     val delivered = accepted.withStatus(OrderStatus.Delivered)
     println(delivered.status)                        // Delivered
 
-    // ---------- these should CRASH: test them one at a time, then comment them out ----------
-    // CartLine(latte, Size.SMALL, 0)                // IllegalArgumentException: qty...
-    // delivered.withStatus(OrderStatus.Preparing)   // IllegalStateException: Order o1 is closed
+    // ---------- Full order timeline (EN + AR) ----------
+    val timeline = listOf(
+        OrderStatus.Accepted(10),
+        OrderStatus.Preparing,
+        OrderStatus.OutForDelivery("Ahmed"),
+        OrderStatus.Delivered,
+    )
+    var current = Order("o2", cart.lines, OrderStatus.Pending, createdAtMillis = 0)
+    println("${current.status.label(isArabic = false)} | ${current.status.label(isArabic = true)}")
+    for (next in timeline) {
+        current = current.withStatus(next)
+        println("${current.status.label(isArabic = false)} | ${current.status.label(isArabic = true)}")
+    }
+
+    // ---------- fromMap + availableSizes ----------
+    val row = mapOf(
+        "id" to "p9", "name_en" to "Tea", "name_ar" to "شاي",
+        "price_minor" to 3000, "category_id" to "hot",
+    )
+    println(Product.fromMap(row))          // Product(id=p9, ..., priceMinor=3000, ...)
+    println(latte.availableSizes)          // [SMALL, MEDIUM, LARGE]
+
 }

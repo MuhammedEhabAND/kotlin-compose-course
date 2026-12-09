@@ -10,14 +10,15 @@ sealed interface OrderStatus {
 }
 fun OrderStatus.canCancel() :Boolean =
     when(this) {
-        is OrderStatus.Accepted , OrderStatus.Pending , -> true
-       else -> false
+        is OrderStatus.Accepted, OrderStatus.Pending -> true
+        OrderStatus.Preparing, is OrderStatus.OutForDelivery,
+        OrderStatus.Delivered, is OrderStatus.Cancelled -> false
     }
 
 
 fun OrderStatus.label(isArabic : Boolean): String = when (this) {
-    OrderStatus.Pending -> if(isArabic) "في انتظار الكافتيريا"  else "Waiting for the café"
-    is OrderStatus.Accepted -> if(isArabic) "تم القبول و سيكون جاهز في خلال $etaMinutes"  else "Accepted, ready in $etaMinutes min"
+    OrderStatus.Pending -> if(isArabic) "في انتظار المقهى"  else "Waiting for the café"
+    is OrderStatus.Accepted -> if(isArabic) "تم القبول و سيكون جاهز في خلال $etaMinutes دقيقه "  else "Accepted, ready in $etaMinutes min"
     OrderStatus.Preparing ->if(isArabic) "يتم التحضير"  else  "Preparing"
     is OrderStatus.OutForDelivery -> if(isArabic) "في الطريق مع السائق $driverName"  else "On the way with $driverName"
     OrderStatus.Delivered ->if(isArabic) "تم التوصيل"  else  "Delivered"

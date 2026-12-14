@@ -43,3 +43,5 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+### Whole IDE folder (keep it out of the repo) ###
+.idea/

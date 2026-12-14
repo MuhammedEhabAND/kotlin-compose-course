@@ -11,7 +11,7 @@ fun String.isValidEmail(): Boolean =  emailRegex.matches(this.trim())
 
 fun required(message: String = "Required"): Validator = { if (it.isBlank()) message else null }
 fun minLength(n: Int, message: String = "Min $n chars"): Validator =  { input ->
-    if (input.length >= n) null else message
+    if (input.trim().length >= n) null else message
 }
 
 /** runs validators in order, returns the first error or null */

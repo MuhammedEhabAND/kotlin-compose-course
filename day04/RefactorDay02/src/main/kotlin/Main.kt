@@ -35,8 +35,8 @@ fun main() {
 
     // run: compute one value from the receiver's members, without repeating `cart.` on every line.
     val rules = PricingRules(taxPercent = 14, deliveryFee = 1_500, freeDeliveryFrom = 20_000)
-    val summary: CartSummary = cart.summarize(coupon, rules)
 
+    val summary: CartSummary = cart.run { summarize(coupon, rules) }
     // with + buildString: several reads from one object to build a result.
     // with is not an extension, so it reads as "with this summary, build the receipt".
     val receipt: String = with(summary) {
@@ -110,8 +110,8 @@ fun main() {
 
     /*
      * Measured on the instructor's machine (your numbers will differ, but the ratio should look similar):
-     *   List:     52 ms for 20 runs
-     *   Sequence:  1 ms for 20 runs
+     *   List:     38 ms for 20 runs
+     *   Sequence:  0 ms for 20 runs
      *
      * Conclusion: the List version runs BOTH filters over every order and allocates two intermediate lists,
      * even though we only want 5 results. The Sequence pushes one order at a time through the whole chain

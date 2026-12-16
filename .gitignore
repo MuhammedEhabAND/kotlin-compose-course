@@ -1,0 +1,12 @@
+# IDE
+.idea/
+*.iml
+
+# Build output
+build/
+out/
+.gradle/
+.kotlin/
+
+# Local machine settings
+local.properties
